@@ -23,4 +23,10 @@ class PostController(
     fun getItem(@PathVariable id: Int): Post {
         return postService.findById(id)!!
     }
+
+    @Transactional(readOnly = true)
+    @GetMapping("/byUsername/{username}")
+    fun getItem(@PathVariable username: String): Post {
+        return postService.findByUsername(username)!!
+    }
 }
