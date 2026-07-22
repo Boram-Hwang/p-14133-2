@@ -30,6 +30,12 @@ class PostController(
         return postService.findWithShareLockById(id)!!
     }
 
+    @Transactional
+    @GetMapping("/{id}/withWriteLock")
+    fun getItemWithWriteLock(@PathVariable id: Int): Post {
+        return postService.findWithWriteLockById(id)!!
+    }
+
     @Transactional(readOnly = true)
     @GetMapping("/byUsername/{username}")
     fun getItem(@PathVariable username: String): Post {
